@@ -249,6 +249,8 @@ MonoBehaviour:
   moveDistance: 1
   moveSpeed: 8
   jumpHeight: 0.5
+  minX: 0
+  maxX: 7
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -576,7 +578,8 @@ MonoBehaviour:
   roadMarkingPrefab: {fileID: 3793540045064861024, guid: abdd1ad8da6fb4c4cb766b09ed66e2f3, type: 3}
   carPrefab: {fileID: 6531139610464704584, guid: 53fcc50772793426abd431db8592c925, type: 3}
   width: 8
-  depth: 5
+  depth: 15
+  player: {fileID: 301347165}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
