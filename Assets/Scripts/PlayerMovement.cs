@@ -5,6 +5,7 @@ public class PlayerMovement : MonoBehaviour
     public float moveDistance = 1f;
     public float moveSpeed = 8f;
     private bool isMoving = false;
+    public float jumpHeight = 0.5f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -51,14 +52,23 @@ public class PlayerMovement : MonoBehaviour
     {
         Vector3 startPosition = transform.position;
         Vector3 targetPosition = startPosition + direction * moveDistance;
+        Quaternion targetRotation = Quaternion.LookRotation(direction);
         float elapsed = 0f;
         float duration = 1f / moveSpeed;
         while(elapsed < duration)
         {
             float t = elapsed / duration;
-            transform.position = Vector3.Lerp(
+            Vector3 currentPosition = Vector3.Lerp(
                 startPosition,
                 targetPosition,
+                t
+            );
+            currentPosition.y += Mathf.Sin(t*Mathf.PI) *jumpHeight;
+            transform.position=currentPosition;
+
+            transform.rotation = Quaternion.Slerp(
+                transform.rotation,
+                targetRotation,
                 t
             );
 
@@ -66,6 +76,7 @@ public class PlayerMovement : MonoBehaviour
             yield return null;
         }
         transform.position = targetPosition;
+        transform.rotation = targetRotation;
         isMoving = false;
     }
 }
