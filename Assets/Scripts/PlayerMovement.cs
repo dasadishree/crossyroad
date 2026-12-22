@@ -1,0 +1,71 @@
+using UnityEngine;
+
+public class PlayerMovement : MonoBehaviour
+{
+    public float moveDistance = 1f;
+    public float moveSpeed = 8f;
+    private bool isMoving = false;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if(isMoving) return; 
+        Vector3 direction = Vector3.zero;
+
+        if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
+        {
+            Debug.Log("forward");
+            direction = Vector3.forward;
+        }
+        else if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
+        {
+            direction = Vector3.back;
+            Debug.Log("backward");
+        }
+        else if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow))
+        {
+            direction = Vector3.left;
+            Debug.Log("left");
+        }
+        else if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow))
+        {
+            direction = Vector3.right;
+            Debug.Log("right");
+        }
+
+        if(direction != Vector3.zero)
+        {
+            isMoving = true;
+            StartCoroutine(Move(direction));
+        }
+    }
+
+    // cororoutine for player moving animation
+    System.Collections.IEnumerator Move(Vector3 direction)
+    {
+        Vector3 startPosition = transform.position;
+        Vector3 targetPosition = startPosition + direction * moveDistance;
+        float elapsed = 0f;
+        float duration = 1f / moveSpeed;
+        while(elapsed < duration)
+        {
+            float t = elapsed / duration;
+            transform.position = Vector3.Lerp(
+                startPosition,
+                targetPosition,
+                t
+            );
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+        transform.position = targetPosition;
+        isMoving = false;
+    }
+}
