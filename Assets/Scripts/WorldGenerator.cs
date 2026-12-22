@@ -5,7 +5,8 @@ public class WorldGenerator : MonoBehaviour
     public GameObject grassTilePrefab;
     public GameObject roadTilePrefab;
     public GameObject roadMarkingPrefab;
-    public int width = 5;
+    public GameObject carPrefab;
+    public int width = 8;
     public int depth = 5;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -39,6 +40,27 @@ public class WorldGenerator : MonoBehaviour
                     );
                 }
             }
+        }
+
+        for(int i=0; i<3; i++){
+            GameObject car = Instantiate(
+                carPrefab,
+                new Vector3(-3 - (i*3), 0.5f, 2),
+                Quaternion.identity
+            );
+
+            car.GetComponent<CarMovement>().movingRight = true;
+        }
+
+        for(int i=0; i<3; i++)
+        {
+            GameObject car = Instantiate(
+                carPrefab,
+                new Vector3(9+(i*3), 0.5f, 3),
+                Quaternion.identity
+            );
+
+            car.GetComponent<CarMovement>().movingRight=false;
         }
     }
 
