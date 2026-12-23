@@ -3,17 +3,37 @@ using UnityEngine;
 public class CameraFollow : MonoBehaviour
 {
     public Transform player;
-    private Vector3 offset;
+    public float forwardSpeed = 2f;
+    private bool hasStarted = false;
+    private float lastPlayerX;
+    private Vector3 startingPosition;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        offset = transform.position - player.position;
+        startingPosition = transform.position;
     }
 
     // Update is called once per frame
     void LateUpdate()
     {
-        transform.position=player.position+offset;
+        if(!hasStarted) return;
+        transform.position += Vector3.forward*forwardSpeed*Time.deltaTime;
+        float horizontalMovement = player.position.x - lastPlayerX;
+        transform.position += Vector3.right * horizontalMovement;
+        lastPlayerX = player.position.x;
+    }
+
+    public void StartFollowing()
+    {
+        lastPlayerX = player.position.x;
+        hasStarted=true;
+    }
+
+    public void ResetCamera()
+    {
+        transform.position = startingPosition;
+        lastPlayerX = player.position.x;
+        hasStarted=false;
     }
 }

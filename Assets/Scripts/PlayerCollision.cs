@@ -13,9 +13,10 @@ public class PlayerCollision : MonoBehaviour
         if (other.CompareTag("Car"))
         {
             Debug.Log("player hit car");
+            GetComponent<PlayerMovement>().ResetPlayer();
+            FindFirstObjectByType<ScoreManager>().ResetScore();
+            FindFirstObjectByType<CameraFollow>().ResetCamera();
         }
-        GetComponent<PlayerMovement>().ResetPlayer();
-        FindFirstObjectByType<ScoreManager>().ResetScore();
     }
 
     // Update is called once per frame

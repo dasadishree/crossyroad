@@ -54,6 +54,7 @@ public class PlayerMovement : MonoBehaviour
                 return;
             }
 
+            FindFirstObjectByType<CameraFollow>().StartFollowing();
             isMoving = true;
             StartCoroutine(Move(direction));
         }
