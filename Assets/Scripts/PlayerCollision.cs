@@ -1,0 +1,25 @@
+using UnityEngine;
+
+public class PlayerCollision : MonoBehaviour
+{
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Car"))
+        {
+            Debug.Log("player hit car");
+        }
+        GetComponent<PlayerMovement>().ResetPlayer();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+}

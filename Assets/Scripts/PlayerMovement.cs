@@ -9,11 +9,14 @@ public class PlayerMovement : MonoBehaviour
     public int minX = 0;
     public int maxX = 7;
     public int minZ = 0;
+    private Vector3 startingPosition;
+    private Quaternion startingRotation;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        startingPosition = transform.position;
+        startingRotation = transform.rotation;
     }
 
     // Update is called once per frame
@@ -87,5 +90,13 @@ public class PlayerMovement : MonoBehaviour
         transform.position = targetPosition;
         transform.rotation = targetRotation;
         isMoving = false;
+    }
+
+    public void ResetPlayer()
+    {
+        StopAllCoroutines();
+        isMoving=false;
+        transform.position = startingPosition;
+        transform.rotation = startingRotation;
     }
 }
