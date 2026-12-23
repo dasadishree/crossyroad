@@ -15,6 +15,7 @@ public class PlayerCollision : MonoBehaviour
             Debug.Log("player hit car");
         }
         GetComponent<PlayerMovement>().ResetPlayer();
+        FindFirstObjectByType<ScoreManager>().ResetScore();
     }
 
     // Update is called once per frame
