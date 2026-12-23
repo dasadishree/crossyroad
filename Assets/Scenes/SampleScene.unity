@@ -254,6 +254,7 @@ MonoBehaviour:
   minX: 0
   maxX: 7
   minZ: 0
+  fallBehindDistance: 4
 --- !u!54 &301347167
 Rigidbody:
   m_ObjectHideFlags: 0

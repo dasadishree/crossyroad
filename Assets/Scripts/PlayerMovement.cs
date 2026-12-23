@@ -22,6 +22,10 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(FindFirstObjectByType<CameraFollow>().GetComponent<Camera>().WorldToViewportPoint(transform.position).y < -0.05f)
+        {
+            GetComponent<PlayerCollision>().Die();
+        }
         if(isMoving) return; 
         Vector3 direction = Vector3.zero;
 

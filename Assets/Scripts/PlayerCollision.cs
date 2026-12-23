@@ -13,9 +13,7 @@ public class PlayerCollision : MonoBehaviour
         if (other.CompareTag("Car"))
         {
             Debug.Log("player hit car");
-            GetComponent<PlayerMovement>().ResetPlayer();
-            FindFirstObjectByType<ScoreManager>().ResetScore();
-            FindFirstObjectByType<CameraFollow>().ResetCamera();
+            Die();
         }
     }
 
@@ -23,5 +21,12 @@ public class PlayerCollision : MonoBehaviour
     void Update()
     {
         
+    }
+
+    public void Die()
+    {
+        GetComponent<PlayerMovement>().ResetPlayer();
+        FindFirstObjectByType<ScoreManager>().ResetScore();
+        FindFirstObjectByType<CameraFollow>().ResetCamera();
     }
 }
