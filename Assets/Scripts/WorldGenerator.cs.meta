@@ -1,2 +1,16 @@
 fileFormatVersion: 2
 guid: 2a67c789f1dd24455bdbf43d6831bdef
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - grassTilePrefab: {fileID: 6635474532437387620, guid: 60f06452046d3440fbf162616d3e9654, type: 3}
+  - roadTilePrefab: {fileID: 1394626745162602099, guid: 9969d15cb1c744cf78ed60f021071b34, type: 3}
+  - roadMarkingPrefab: {fileID: 3793540045064861024, guid: abdd1ad8da6fb4c4cb766b09ed66e2f3, type: 3}
+  - carPrefab: {fileID: 6531139610464704584, guid: 53fcc50772793426abd431db8592c925, type: 3}
+  - player: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

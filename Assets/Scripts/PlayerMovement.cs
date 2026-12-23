@@ -8,6 +8,7 @@ public class PlayerMovement : MonoBehaviour
     public float jumpHeight = 0.5f;
     public int minX = 0;
     public int maxX = 7;
+    public int minZ = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -45,7 +46,7 @@ public class PlayerMovement : MonoBehaviour
         if(direction != Vector3.zero)
         {
             Vector3 targetPosition = transform.position + direction * moveDistance;
-            if(targetPosition.x<minX || targetPosition.x > maxX)
+            if(targetPosition.z<minZ)
             {
                 return;
             }
