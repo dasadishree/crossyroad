@@ -4,8 +4,9 @@ public class CarMovement : MonoBehaviour
 {
     public float speed = 3f;
     public bool movingRight = true;
-    public float leftLimit = -8f;
-    public float rightLimit = 8f;
+    public float leftLimit = -4f;
+    public float rightLimit = 4f;
+    public Transform player;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -17,6 +18,8 @@ public class CarMovement : MonoBehaviour
     void Update()
     {
         float direction = movingRight ? 1f : -1f;
+        float leftLimit = player.position.x-20f;
+        float rightLimit = player.position.x+20f;
         transform.Translate(Vector3.right * direction * speed * Time.deltaTime);
 
         if(movingRight && transform.position.x > rightLimit)

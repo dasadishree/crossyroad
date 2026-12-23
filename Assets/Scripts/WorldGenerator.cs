@@ -1,32 +1,27 @@
 using UnityEngine;
+using System.Collections.Generic;
+using System;
 
 public class WorldGenerator : MonoBehaviour
 {
     public GameObject grassTilePrefab;
     public GameObject roadTilePrefab;
-    public GameObject roadMarkingPrefab;
     public GameObject carPrefab;
     public int width = 8;
     public int depth = 15;
     public Transform player;
     private int lastGeneratedZ = 14;
-    private int lastRoadZ = 3;
+    private HashSet<Vector2Int> generatedTiles = new HashSet<Vector2Int>();
+    private Dictionary<int, bool> roadRows = new Dictionary<int, bool>();
+    private int lastGeneratedPlayerX;
+    private HashSet<Vector2Int> generatedCars = new HashSet<Vector2Int>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        for(int z=-10; z<0; z++)
-        {
-            for(int x=-10; x<width+10;x++){
-                Instantiate(
-                    grassTilePrefab,
-                    new Vector3(x,0,z),
-                    Quaternion.identity
-                );
-            }
-        }
 
-        for(int z=0; z<depth; z++)
+        lastGeneratedPlayerX = Mathf.FloorToInt(player.position.x);
+        for(int z=-10; z<depth; z++)
         {
             GenerateRow(z);
         }
@@ -38,6 +33,7 @@ public class WorldGenerator : MonoBehaviour
                 Quaternion.identity
             );
 
+            car.GetComponent<CarMovement>().player=player;
             car.GetComponent<CarMovement>().movingRight = true;
         }
 
@@ -49,6 +45,7 @@ public class WorldGenerator : MonoBehaviour
                 Quaternion.identity
             );
 
+            car.GetComponent<CarMovement>().player=player;
             car.GetComponent<CarMovement>().movingRight=false;
         }
 
@@ -60,6 +57,7 @@ public class WorldGenerator : MonoBehaviour
                 Quaternion.identity
             );
 
+            car.GetComponent<CarMovement>().player=player;
             car.GetComponent<CarMovement>().movingRight=true;
         }
 
@@ -70,6 +68,16 @@ public class WorldGenerator : MonoBehaviour
     {
         // infinite
         int playerZ = Mathf.FloorToInt(player.position.z);
+        int playerX = Mathf.FloorToInt(player.position.x);
+        if(playerX != lastGeneratedPlayerX)
+        {
+            for(int z=-10; z<=lastGeneratedZ; z++)
+            {
+                GenerateRow(z);
+            }
+            lastGeneratedPlayerX = playerX;
+        }
+
         if(playerZ > lastGeneratedZ - 10)
         {
             GenerateRow(lastGeneratedZ + 1);
@@ -79,47 +87,41 @@ public class WorldGenerator : MonoBehaviour
 
     void GenerateRow(int z)
     {
-        bool isRoad = z ==2 || z==3 || z==8 || (z>14 &&UnityEngine.Random.Range(0,4)==0);
-        GenerateSideTiles(z, isRoad);
+        bool isRoad;
+
+        if(!roadRows.TryGetValue(z, out isRoad))
+        {
+            isRoad = z ==2 || z==3 || z==8 || (z>14 && UnityEngine.Random.Range(0,4) == 0);
+            roadRows[z]=isRoad;
+        }
 
         int playerX = Mathf.FloorToInt(player.position.x);
         for(int x = playerX - 15; x<=playerX+15; x++)
         {
-            GameObject tileToCreate;
-            if (isRoad)
+            Vector2Int position = new Vector2Int(x,z);
+            if (generatedTiles.Contains(position))
             {
-                tileToCreate=roadTilePrefab;
+                continue;
             }
-            else
-            {
-                tileToCreate = grassTilePrefab;
-            }
-            Instantiate(
-                tileToCreate,
-                new Vector3(x,0,z),
-                Quaternion.identity
-            );
-        }
-    }
+            GameObject tile = isRoad ? roadTilePrefab : grassTilePrefab;
+            Instantiate(tile, new Vector3(x,0,z), Quaternion.identity);
+            generatedTiles.Add(position);
 
-    void GenerateSideTiles(int z, bool isRoad)
-    {
-        for(int x=-10; x<0; x++)
-        {
-            Instantiate(
-                isRoad ? roadTilePrefab : grassTilePrefab,
-                new Vector3(x,0,z),
-                Quaternion.identity
-            );
-        }
-        
-        for(int x = width; x< width+10; x++)
-        {
-            Instantiate(
-                isRoad ? roadTilePrefab : grassTilePrefab,
-                new Vector3(x, 0, z),
-                Quaternion.identity
-            );
+            if(isRoad && x % 8 == 0)
+            {
+                Vector2Int carPosition = new Vector2Int(x, z);
+                if (!generatedCars.Contains(carPosition))
+                {
+                    GameObject car = Instantiate(
+                        carPrefab,
+                        new Vector3(x, 0.5f, z),
+                        Quaternion.identity
+                    );
+                    car.GetComponent<CarMovement>().player = player;
+                    car.GetComponent<CarMovement>().movingRight = z % 2==0;
+                    generatedCars.Add(carPosition);
+                }
+            }
         }
     }
 }
