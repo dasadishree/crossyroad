@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System;
+using Unity.Mathematics;
 
 public class WorldGenerator : MonoBehaviour
 {
@@ -14,7 +15,6 @@ public class WorldGenerator : MonoBehaviour
     private HashSet<Vector2Int> generatedTiles = new HashSet<Vector2Int>();
     private Dictionary<int, bool> roadRows = new Dictionary<int, bool>();
     private int lastGeneratedPlayerX;
-    private HashSet<Vector2Int> generatedCars = new HashSet<Vector2Int>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -109,18 +109,13 @@ public class WorldGenerator : MonoBehaviour
 
             if(isRoad && x % 8 == 0)
             {
-                Vector2Int carPosition = new Vector2Int(x, z);
-                if (!generatedCars.Contains(carPosition))
-                {
-                    GameObject car = Instantiate(
-                        carPrefab,
-                        new Vector3(x, 0.5f, z),
-                        Quaternion.identity
-                    );
-                    car.GetComponent<CarMovement>().player = player;
-                    car.GetComponent<CarMovement>().movingRight = z % 2==0;
-                    generatedCars.Add(carPosition);
-                }
+               GameObject car = Instantiate(
+                    carPrefab,
+                    new Vector3(x, 0.5f, z),
+                    Quaternion.identity
+               );
+               car.GetComponent<CarMovement>().player = player;
+               car.GetComponent<CarMovement>().movingRight = z % 2 == 0;
             }
         }
     }

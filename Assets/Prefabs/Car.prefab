@@ -129,3 +129,4 @@ MonoBehaviour:
   movingRight: 1
   leftLimit: -8
   rightLimit: 8
+  player: {fileID: 0}

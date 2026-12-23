@@ -4,14 +4,12 @@ public class CarMovement : MonoBehaviour
 {
     public float speed = 3f;
     public bool movingRight = true;
-    public float leftLimit = -4f;
-    public float rightLimit = 4f;
     public Transform player;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        speed = UnityEngine.Random.Range(2f, 5f);
     }
 
     // Update is called once per frame
