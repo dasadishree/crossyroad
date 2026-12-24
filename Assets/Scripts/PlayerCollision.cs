@@ -28,6 +28,7 @@ public class PlayerCollision : MonoBehaviour
         GetComponent<PlayerMovement>().ResetPlayer();
         FindFirstObjectByType<ScoreManager>().ResetScore();
         FindFirstObjectByType<CameraFollow>().ResetCamera();
+        FindFirstObjectByType<CoinManager>().ResetCoins();
 
         CoinCollect[] coins = FindObjectsByType<CoinCollect>(FindObjectsSortMode.None);
         foreach(CoinCollect coin in coins)

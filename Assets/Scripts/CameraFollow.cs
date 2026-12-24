@@ -4,6 +4,8 @@ public class CameraFollow : MonoBehaviour
 {
     public Transform player;
     public float forwardSpeed = 2f;
+    public float speedIncrease = 50f;
+    public float maxSpeed = 12f;
     private bool hasStarted = false;
     private float lastPlayerX;
     private Vector3 startingPosition;
@@ -20,7 +22,8 @@ public class CameraFollow : MonoBehaviour
         // Debug.Log("Camera forward: " + transform.forward);
         // Debug.Log("Camera Z: " + transform.position.z + " | Player Z: " + player.position.z);
         if(!hasStarted) return;
-        transform.position += Vector3.forward*forwardSpeed*Time.deltaTime;
+        float currentSpeed = Mathf.Min(forwardSpeed + player.position.z * speedIncrease, maxSpeed);
+        transform.position += Vector3.forward * currentSpeed * Time.deltaTime;
         float horizontalMovement = player.position.x - lastPlayerX;
         transform.position += Vector3.right * horizontalMovement;
         lastPlayerX = player.position.x;

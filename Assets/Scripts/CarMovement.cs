@@ -1,8 +1,10 @@
+// kinda a more nitpicky detail but later mkae it so the cars dont run into each other
 using UnityEngine;
 
 public class CarMovement : MonoBehaviour
 {
     public float speed = 3f;
+    public float speedIncrease = 0.2f;
     public bool movingRight = true;
     public Transform player;
 
@@ -18,7 +20,8 @@ public class CarMovement : MonoBehaviour
         float direction = movingRight ? 1f : -1f;
         float leftLimit = player.position.x-20f;
         float rightLimit = player.position.x+20f;
-        transform.Translate(Vector3.right * direction * speed * Time.deltaTime);
+        float currentSpeed = Mathf.Min(speed + player.position.z * speedIncrease, 10f);
+        transform.Translate(Vector3.right * direction * currentSpeed * Time.deltaTime);
 
         if(movingRight && transform.position.x > rightLimit)
         {

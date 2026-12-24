@@ -18,6 +18,7 @@ public class CoinCollect : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            FindFirstObjectByType<CoinManager>().CollectCoin();
             GetComponent<Renderer>().enabled = false;
             GetComponent<Collider>().enabled = false;
         }

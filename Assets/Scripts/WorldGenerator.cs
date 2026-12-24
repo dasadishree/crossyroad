@@ -8,6 +8,7 @@ public class WorldGenerator : MonoBehaviour
     public GameObject grassTilePrefab;
     public GameObject roadTilePrefab;
     public GameObject carPrefab;
+    public GameObject coinPrefab;
     public int width = 8;
     public int depth = 15;
     public Transform player;
@@ -116,6 +117,10 @@ public class WorldGenerator : MonoBehaviour
                );
                car.GetComponent<CarMovement>().player = player;
                car.GetComponent<CarMovement>().movingRight = z % 2 == 0;
+            }
+            if(!isRoad && UnityEngine.Random.Range(0,20) == 0)
+            {
+                Instantiate(coinPrefab, new Vector3(x,0.6f,z), coinPrefab.transform.rotation);
             }
         }
     }
