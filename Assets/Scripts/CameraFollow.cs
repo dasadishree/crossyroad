@@ -17,7 +17,7 @@ public class CameraFollow : MonoBehaviour
     // Update is called once per frame
     void LateUpdate()
     {
-        Debug.Log("Camera forward: " + transform.forward);
+        // Debug.Log("Camera forward: " + transform.forward);
         // Debug.Log("Camera Z: " + transform.position.z + " | Player Z: " + player.position.z);
         if(!hasStarted) return;
         transform.position += Vector3.forward*forwardSpeed*Time.deltaTime;

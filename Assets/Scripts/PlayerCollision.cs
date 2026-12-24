@@ -12,7 +12,7 @@ public class PlayerCollision : MonoBehaviour
     {
         if (other.CompareTag("Car"))
         {
-            Debug.Log("player hit car");
+            // Debug.Log("player hit car");
             Die();
         }
     }
@@ -28,5 +28,11 @@ public class PlayerCollision : MonoBehaviour
         GetComponent<PlayerMovement>().ResetPlayer();
         FindFirstObjectByType<ScoreManager>().ResetScore();
         FindFirstObjectByType<CameraFollow>().ResetCamera();
+
+        CoinCollect[] coins = FindObjectsByType<CoinCollect>(FindObjectsSortMode.None);
+        foreach(CoinCollect coin in coins)
+        {
+            coin.Respawn();
+        }
     }
 }

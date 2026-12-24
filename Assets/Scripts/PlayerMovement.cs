@@ -31,23 +31,23 @@ public class PlayerMovement : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
         {
-            Debug.Log("forward");
+            // Debug.Log("forward");
             direction = Vector3.forward;
         }
         else if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
         {
             direction = Vector3.back;
-            Debug.Log("backward");
+            // Debug.Log("backward");
         }
         else if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow))
         {
             direction = Vector3.left;
-            Debug.Log("left");
+            // Debug.Log("left");
         }
         else if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow))
         {
             direction = Vector3.right;
-            Debug.Log("right");
+            // Debug.Log("right");
         }
 
         if(direction != Vector3.zero)
