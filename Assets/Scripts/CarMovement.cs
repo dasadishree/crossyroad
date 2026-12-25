@@ -11,7 +11,7 @@ public class CarMovement : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        speed = UnityEngine.Random.Range(2f, 5f);
+        
     }
 
     // Update is called once per frame

@@ -11,10 +11,13 @@ public class WorldGenerator : MonoBehaviour
     public GameObject coinPrefab;
     public int width = 8;
     public int depth = 15;
+    public int carSpacing = 8;
     public Transform player;
     private int lastGeneratedZ = 14;
     private HashSet<Vector2Int> generatedTiles = new HashSet<Vector2Int>();
     private Dictionary<int, bool> roadRows = new Dictionary<int, bool>();
+    private Dictionary<int, float> roadSpeeds = new Dictionary<int, float>();
+    private Dictionary<int, int> rowSpacings = new Dictionary<int, int>();
     private int lastGeneratedPlayerX;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -30,36 +33,39 @@ public class WorldGenerator : MonoBehaviour
         for(int i=0; i<3; i++){
             GameObject car = Instantiate(
                 carPrefab,
-                new Vector3(-3 - (i*3), 0.5f, 2),
+                new Vector3(-GetRowSpacing(2) + (i * GetRowSpacing(2)), 0.5f, 2),
                 Quaternion.identity
             );
 
             car.GetComponent<CarMovement>().player=player;
             car.GetComponent<CarMovement>().movingRight = true;
+            car.GetComponent<CarMovement>().speed = GetRowSpeed(2);
         }
 
         for(int i=0; i<3; i++)
         {
             GameObject car = Instantiate(
                 carPrefab,
-                new Vector3(9+(i*3), 0.5f, 3),
+                new Vector3(GetRowSpacing(3) + (i * GetRowSpacing(3)), 0.5f, 3),
                 Quaternion.identity
             );
 
             car.GetComponent<CarMovement>().player=player;
             car.GetComponent<CarMovement>().movingRight=false;
+            car.GetComponent<CarMovement>().speed = GetRowSpeed(3);
         }
 
          for(int i=0; i<3; i++)
         {
             GameObject car = Instantiate(
                 carPrefab,
-                new Vector3(-3+(i*3), 0.5f, 8),
+                new Vector3(-GetRowSpacing(8) + (i * GetRowSpacing(8)), 0.5f, 8),
                 Quaternion.identity
             );
 
             car.GetComponent<CarMovement>().player=player;
             car.GetComponent<CarMovement>().movingRight=true;
+            car.GetComponent<CarMovement>().speed = GetRowSpeed(8);
         }
 
     }
@@ -108,7 +114,7 @@ public class WorldGenerator : MonoBehaviour
             Instantiate(tile, new Vector3(x,0,z), Quaternion.identity);
             generatedTiles.Add(position);
 
-            if(isRoad && x % 8 == 0)
+            if(isRoad && x % GetRowSpacing(z) == 0)
             {
                GameObject car = Instantiate(
                     carPrefab,
@@ -117,11 +123,29 @@ public class WorldGenerator : MonoBehaviour
                );
                car.GetComponent<CarMovement>().player = player;
                car.GetComponent<CarMovement>().movingRight = z % 2 == 0;
+               car.GetComponent<CarMovement>().speed = GetRowSpeed(z);
             }
             if(!isRoad && UnityEngine.Random.Range(0,20) == 0)
             {
                 Instantiate(coinPrefab, new Vector3(x,0.6f,z), coinPrefab.transform.rotation);
             }
         }
+    }
+    float GetRowSpeed(int z)
+    {
+        if (!roadSpeeds.ContainsKey(z))
+        {
+            roadSpeeds[z] = UnityEngine.Random.Range(2f, 5f);
+        }
+        return roadSpeeds[z];
+    }
+
+    int GetRowSpacing(int z)
+    {
+        if (!rowSpacings.ContainsKey(z))
+        {
+            rowSpacings[z] = UnityEngine.Random.Range(4,13);
+        }
+        return rowSpacings[z];
     }
 }
