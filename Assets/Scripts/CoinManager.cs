@@ -31,4 +31,8 @@ public class CoinManager : MonoBehaviour
         coinCount = 0;
         coinText.text = "Coins: " + coinCount;
     }
+    public int GetCoinCount()
+    {
+        return coinCount;
+    }
 }

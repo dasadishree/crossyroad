@@ -35,6 +35,11 @@ public class CameraFollow : MonoBehaviour
         hasStarted=true;
     }
 
+    public void StopFollowing()
+    {
+        hasStarted = false;
+    }
+
     public void ResetCamera()
     {
         transform.position = startingPosition;
