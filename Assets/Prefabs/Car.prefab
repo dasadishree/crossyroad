@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6182852719960877598}
   - component: {fileID: 4372055042163280702}
   - component: {fileID: 2266716174158450648}
+  - component: {fileID: -4073528518510882920}
   m_Layer: 0
   m_Name: Car
   m_TagString: Car
@@ -112,8 +113,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.2528317, y: 0.65283877, z: 0.7588024}
-  m_Center: {x: -0.5749432, y: 0.077023536, z: 4.1779366}
+  m_Size: {x: 1.2049024, y: 0.6315096, z: 0.7574893}
+  m_Center: {x: 0.008781552, y: 0.066317946, z: -0.005880654}
 --- !u!114 &2266716174158450648
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130,6 +131,30 @@ MonoBehaviour:
   speedIncrease: 0.2
   movingRight: 1
   player: {fileID: 0}
+--- !u!114 &-4073528518510882920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6531139610464704584}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42779a8ac04684436a1575b8f5ddd6b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CarColor
+  colors:
+  - {r: 1, g: 0, b: 0, a: 0}
+  - {r: 1, g: 0.46264225, b: 0, a: 0}
+  - {r: 1, g: 0.9454185, b: 0, a: 0}
+  - {r: 0.16565657, g: 1, b: 0, a: 0}
+  - {r: 0, g: 1, b: 0.9308512, a: 0}
+  - {r: 0, g: 0.26801515, b: 1, a: 0}
+  - {r: 0.4765997, g: 0, b: 1, a: 0}
+  - {r: 1, g: 0, b: 0.90320385, a: 0}
+  - {r: 1, g: 1, b: 1, a: 0}
+  - {r: 0.3207547, g: 0.22107486, b: 0.11952651, a: 0}
+  - {r: 0.3457636, g: 0.3841186, b: 0.3962264, a: 0}
 --- !u!1001 &7695206904825533305
 PrefabInstance:
   m_ObjectHideFlags: 0

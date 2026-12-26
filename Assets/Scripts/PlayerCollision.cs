@@ -18,7 +18,7 @@ public class PlayerCollision : MonoBehaviour
     {
         if (other.CompareTag("Car"))
         {
-            // Debug.Log("player hit car");
+            Debug.Log("player hit"+other.name);
             Die();
         }
     }
