@@ -1,6 +1,8 @@
 # crossyroad
+Crossy Road recreation but with my own assets and Orpheus as the main character (HACKY ROAD!!!)
 Made using Unity & Blender!!! 
-
+Use WASD or the arrow keys to move, collect coins and keep going (avoid being off-screen) 
+You die/game over when you run into a car or go too slow and fall behind the camera :((
 
 crossy road but i wanna make my own character sand stuff
 
