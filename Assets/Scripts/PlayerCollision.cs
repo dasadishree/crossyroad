@@ -6,6 +6,7 @@ public class PlayerCollision : MonoBehaviour
     public GameObject gameOverPanel;
     public TMP_Text finalScoreText;
     public TMP_Text finalCoinText;
+    public TMP_Text highScoreText;
     private bool hasDied = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -34,6 +35,9 @@ public class PlayerCollision : MonoBehaviour
         if (hasDied) return;
         FindFirstObjectByType<CameraFollow>().StopFollowing();
         hasDied = true;
+        int score = FindFirstObjectByType<ScoreManager>().GetScore();
+        FindFirstObjectByType<HighScoreManager>().AddScore(score);
+        highScoreText.text = FindFirstObjectByType<HighScoreManager>().GetHighScores();
         GetComponent<PlayerMovement>().enabled = false;
         gameOverPanel.SetActive(true);
         finalScoreText.text = "Score: " + FindFirstObjectByType<ScoreManager>().GetScore();
